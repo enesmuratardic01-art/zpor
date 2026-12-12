@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spor">
+<meta name="theme-color" content="#1f7a46">
+<title>Spor Programım</title>
+<meta name="claude:search" content="Pazartesi, çarşamba ve cuma için antrenman programı takip sayfası. Her hareketin kilosu artırılıp azaltılır, barlı hareketlerde bar ağırlığı ve plaka sayısı seçilir. Gym workout tracker with plate calculator.">
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--ink:#17191c;--mute:#666d75;--line:#d9dcd5;--acc:#1f7a46;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141619;--card:#1f2226;--ink:#eef0ec;--mute:#9aa1a9;--line:#343941;--acc:#5fd08f;--on:#141619}}
+*{box-sizing:border-box}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20900%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23e8f5ea%22%20d%3D%22M0%200H1200V900H0Z%22/%3E%3Cpath%20fill%3D%22%23d3ecd8%22%20d%3D%22M0%20220C200%20130%20400%20310%20600%20220S1000%20130%201200%20220V900H0Z%22/%3E%3Cpath%20fill%3D%22%23bbe1c4%22%20d%3D%22M0%20420C200%20330%20400%20510%20600%20420S1000%20330%201200%20420V900H0Z%22/%3E%3Cpath%20fill%3D%22%23a0d3af%22%20d%3D%22M0%20620C200%20530%20400%20710%20600%20620S1000%20530%201200%20620V900H0Z%22/%3E%3Cpath%20fill%3D%22%2386c49a%22%20d%3D%22M0%20780C200%20690%20400%20870%20600%20780S1000%20690%201200%20780V900H0Z%22/%3E%3C/svg%3E") center/cover}
+@media (prefers-color-scheme:dark){body::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20900%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%230e1a14%22%20d%3D%22M0%200H1200V900H0Z%22/%3E%3Cpath%20fill%3D%22%2312251b%22%20d%3D%22M0%20220C200%20130%20400%20310%20600%20220S1000%20130%201200%20220V900H0Z%22/%3E%3Cpath%20fill%3D%22%23173123%22%20d%3D%22M0%20420C200%20330%20400%20510%20600%20420S1000%20330%201200%20420V900H0Z%22/%3E%3Cpath%20fill%3D%22%231c3d2c%22%20d%3D%22M0%20620C200%20530%20400%20710%20600%20620S1000%20530%201200%20620V900H0Z%22/%3E%3Cpath%20fill%3D%22%23224a35%22%20d%3D%22M0%20780C200%20690%20400%20870%20600%20780S1000%20690%201200%20780V900H0Z%22/%3E%3C/svg%3E")}}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 14px calc(60px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{margin:0 0 14px;font-size:28px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+nav button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+</style>
+<h1>Spor Programım</h1>
+<nav id="nav"></nav>
+<style>
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;gap:8px}
+.ex h2{margin:0;font-size:18px}
+.sub{color:var(--mute);font-size:14px}
+.del{border:0;color:var(--mute);min-width:44px}
+.mode{display:flex;gap:6px;margin:10px 0}
+.mode button{flex:1;font-size:14px}
+.kg{display:flex;gap:8px;align-items:center}
+.kg button{width:64px;font-size:20px;font-weight:600}
+.kg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.kg input{width:110px;text-align:center;font-size:28px;font-weight:700}
+.total{font-size:32px;font-weight:700;text-align:center;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.row b{min-width:28px;text-align:center}
+.row button{width:48px}
+.row span{display:flex;align-items:center;gap:6px}
+</style>
+<div id="list"></div>
+<style>
+details{margin-top:8px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+form{display:grid;gap:8px}
+.note{color:var(--ink);font-size:13px;margin-top:20px}
+</style>
+<details id="addbox"><summary>+ Hareket ekle</summary>
+<form id="add">
+<input id="n" placeholder="Hareket adı" aria-label="Hareket adı" required>
+<input id="s" placeholder="Set ve tekrar (örn. 3 set · 8-10)" aria-label="Set ve tekrar" required>
+<button>Ekle</button>
+</form>
+</details>
+<p class="note">Kilolar bu cihazdaki tarayıcıda saklanır. Plaka sayısı her iki taraf için ayrıdır: 1 yazarsan sağa 1, sola 1 takılır.</p>
+</main>
+<script>
+const KEY='sporProgrami', PL=[25,20,15,10,5,2.5,1.25], DAYS={mon:'Pazartesi',wed:'Çarşamba',fri:'Cuma'};
+const ex=(name,info,bar)=>({name,info,bar:!!bar,kg:0,barKg:20,pl:{}});
+let data={mon:[ex('Leg Press','3 set · 8-10 tekrar'),ex('Chest Press Machine','3 set · 6-10 tekrar'),ex('Seated Cable Row','3 set · 8-12 tekrar'),ex('Romanian Deadlift','3 set · 8-10 tekrar',1),ex('Shoulder Press','2 set · 8-12 tekrar'),ex('Lat Pulldown','2 set · 10-12 tekrar'),ex('Cable Triceps Pushdown','2 set · 10-15 tekrar')],wed:[ex('Romanian Deadlift','3 set · 6-8 tekrar',1),ex('Lat Pulldown','3 set · 8-12 tekrar'),ex('Incline Dumbbell Press','3 set · 8-12 tekrar'),ex('Leg Curl','3 set · 10-12 tekrar'),ex('Chest Supported Row','3 set · 8-12 tekrar'),ex('Leg Extension','2 set · 10-15 tekrar'),ex('Dumbbell Curl','2 set · 10-15 tekrar')],fri:[ex('Squat','3 set · 8-12 tekrar',1),ex('Chest Press Machine','3 set · 8-12 tekrar'),ex('One Arm Cable Row','3 set · 8-12 tekrar'),ex('Hip Thrust','3 set · 8-12 tekrar',1),ex('Lateral Raise','2 set · 12-15 tekrar'),ex('Face Pull','2 set · 12-15 tekrar'),ex('Cable Crunch ya da Plank','2 set · 10-15 tekrar (plank: en az 45 sn)')]};
+data.v=2;
+let day='mon';
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.mon){if(!s.v){s.wed=data.wed.concat(s.wed);s.fri=data.fri.concat(s.fri);s.v=2}data=s}}catch(e){}
+data.fri.forEach(e=>{if(e.name==='Machine Hip Thrust'){e.name='Hip Thrust';e.bar=true}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const f=n=>String(Math.round(n*100)/100).replace('.',',');
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const rest=t=>/^\s*[23] set/.test(t)?`<div class="sub">Not: setler arası ${t.trim()[0]==='2'?'2':'2,5'} dk dinlen</div>`:'';
+const total=e=>e.barKg+2*PL.reduce((a,p)=>a+p*(e.pl[p]||0),0);
+function draw(){
+ nav.innerHTML=Object.keys(DAYS).map(d=>`<button data-day="${d}" aria-pressed="${d===day}">${DAYS[d]}</button>`).join('');
+ list.innerHTML=data[day].length?data[day].map((e,i)=>`<section class="ex" data-i="${i}">
+ <div class="head"><div><h2>${i+1}. ${esc(e.name)}</h2><div class="sub">${esc(e.info)}</div>${rest(e.info)}</div><button class="del" data-a="del" aria-label="Hareketi sil">✕</button></div>
+ <div class="mode"><button data-a="m0" aria-pressed="${!e.bar}">Makine / kilo</button><button data-a="m1" aria-pressed="${e.bar}">Bar + plaka</button></div>
+ ${e.bar?`<div class="total">${f(total(e))} kg</div>
+ <div class="row">Bar ağırlığı<select data-a="bar" aria-label="Bar ağırlığı">${[20,15,10,7.5,0].map(b=>`<option value="${b}" ${b===e.barKg?'selected':''}>${f(b)} kg</option>`).join('')}</select></div>
+ ${PL.map(p=>`<div class="row">${f(p)} kg plaka (her taraf)<span><button data-a="pm" data-p="${p}" aria-label="${f(p)} kg çıkar">−</button><b>${e.pl[p]||0}</b><button data-a="pp" data-p="${p}" aria-label="${f(p)} kg ekle">+</button></span></div>`).join('')}`
+ :`<div class="kg"><button data-a="down">−1</button><label><input data-a="kg" type="number" inputmode="decimal" min="0" step="any" value="${e.kg}" aria-label="Kilo"> kg</label><button data-a="up">+1</button></div>`}
+ </section>`).join(''):'<p class="sub">Bu güne henüz hareket eklenmedi.</p>';
+}
+nav.onclick=ev=>{const b=ev.target.closest('button');if(b){day=b.dataset.day;draw()}};
+list.onclick=ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const i=+b.closest('.ex').dataset.i,e=data[day][i],a=b.dataset.a,p=b.dataset.p;
+ if(a==='del'){if(b.textContent!=='Sil?'){b.textContent='Sil?';return}data[day].splice(i,1)}
+ if(a==='m0')e.bar=false;
+ if(a==='m1')e.bar=true;
+ if(a==='up')e.kg=Math.round((e.kg+1)*100)/100;
+ if(a==='down')e.kg=Math.max(0,Math.round((e.kg-1)*100)/100);
+ if(a==='pp')e.pl[p]=(e.pl[p]||0)+1;
+ if(a==='pm')e.pl[p]=Math.max(0,(e.pl[p]||0)-1);
+ save();draw();
+};
+list.onchange=ev=>{
+ const t=ev.target,e=data[day][+t.closest('.ex').dataset.i];
+ if(t.dataset.a==='kg')e.kg=Math.max(0,parseFloat(t.value)||0);
+ if(t.dataset.a==='bar')e.barKg=+t.value;
+ save();draw();
+};
+add.onsubmit=ev=>{ev.preventDefault();data[day].push(ex(n.value.trim(),s.value.trim()));add.reset();addbox.open=false;save();draw()};
+draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
